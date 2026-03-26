@@ -1,0 +1,1228 @@
+
+=== Running tests with error=False two_devices=False (no report) (no stop) ===
+
+{"execute": "device_add", "arguments": {"drive": "test-node-0", "driver": "virtio-blk", "id": "vblk-0"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 0k 4k", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_1", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 4k 4k", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_1", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+[qtest] clock_step 4950ms to 4950ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 50ms to 5000ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 50ms to 5050ms
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+(No BLOCK_IO_DONE event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 4950ms to 10000ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+(No STOP event)
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": true, "status": "running"}}
+[qtest] clock_step 50ms to 10050ms
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_1", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+(No BLOCK_IO_DONE event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": true, "status": "running"}}
+{"execute": "device_del", "arguments": {"id": "vblk-0"}}
+{"return": {}}
+{"execute": "system_reset", "arguments": {}}
+{"return": {}}
+{"data": {"device": "vblk-0", "path": "/machine/peripheral/vblk-0"}, "event": "DEVICE_DELETED", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+
+=== Running tests with error=True two_devices=False (no report) (no stop) ===
+
+{"execute": "device_add", "arguments": {"drive": "test-node-0", "driver": "virtio-blk", "id": "vblk-0"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 0k 4k", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_1", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 4k 4k", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_1", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+[qtest] clock_step 4950ms to 4950ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 50ms to 5000ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 50ms to 5050ms
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+(No BLOCK_IO_DONE event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 4950ms to 10000ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+(No STOP event)
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": true, "status": "running"}}
+[qtest] clock_step 50ms to 10050ms
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_1", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+(No BLOCK_IO_DONE event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": true, "status": "running"}}
+{"execute": "device_del", "arguments": {"id": "vblk-0"}}
+{"return": {}}
+{"execute": "system_reset", "arguments": {}}
+{"return": {}}
+{"data": {"device": "vblk-0", "path": "/machine/peripheral/vblk-0"}, "event": "DEVICE_DELETED", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+
+=== Running tests with error=False two_devices=False (no report) stop=10.0s ===
+
+{"execute": "device_add", "arguments": {"delay-stop-ns": 10000000000, "drive": "test-node-0", "driver": "virtio-blk", "id": "vblk-0"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 0k 4k", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_1", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 4k 4k", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_1", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+[qtest] clock_step 4950ms to 4950ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 50ms to 5000ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 50ms to 5050ms
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+(No BLOCK_IO_DONE event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 4950ms to 10000ms
+{"data": {"action": "stop", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DELAY", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"event": "STOP", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": false, "status": "io-hang"}}
+[qtest] clock_step 50ms to 10050ms
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_1", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"data": {"action": "stop", "bytes": 4096, "failed": false, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DONE", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "cont", "arguments": {}}
+{"return": {}}
+{"event": "RESUME", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": true, "status": "running"}}
+{"execute": "device_del", "arguments": {"id": "vblk-0"}}
+{"return": {}}
+{"execute": "system_reset", "arguments": {}}
+{"return": {}}
+{"data": {"device": "vblk-0", "path": "/machine/peripheral/vblk-0"}, "event": "DEVICE_DELETED", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+
+=== Running tests with error=True two_devices=False (no report) stop=10.0s ===
+
+{"execute": "device_add", "arguments": {"delay-stop-ns": 10000000000, "drive": "test-node-0", "driver": "virtio-blk", "id": "vblk-0"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 0k 4k", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_1", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 4k 4k", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_1", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+[qtest] clock_step 4950ms to 4950ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 50ms to 5000ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 50ms to 5050ms
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+(No BLOCK_IO_DONE event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 4950ms to 10000ms
+{"data": {"action": "stop", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DELAY", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"event": "STOP", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": false, "status": "io-hang"}}
+[qtest] clock_step 50ms to 10050ms
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_1", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"data": {"action": "stop", "bytes": 4096, "failed": true, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DONE", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "cont", "arguments": {}}
+{"return": {}}
+{"event": "RESUME", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": true, "status": "running"}}
+{"execute": "device_del", "arguments": {"id": "vblk-0"}}
+{"return": {}}
+{"execute": "system_reset", "arguments": {}}
+{"return": {}}
+{"data": {"device": "vblk-0", "path": "/machine/peripheral/vblk-0"}, "event": "DEVICE_DELETED", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+
+=== Running tests with error=False two_devices=False report=5.0s (no stop) ===
+
+{"execute": "device_add", "arguments": {"delay-report-ns": 5000000000, "drive": "test-node-0", "driver": "virtio-blk", "id": "vblk-0"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 0k 4k", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_1", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 4k 4k", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_1", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+[qtest] clock_step 4950ms to 4950ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 50ms to 5000ms
+{"data": {"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DELAY", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"data": {"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DELAY", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, {"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, {"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+[qtest] clock_step 50ms to 5050ms
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"data": {"action": "report", "bytes": 4096, "failed": false, "latency-ns": 5050000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DONE", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+[qtest] clock_step 4950ms to 10000ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+(No STOP event)
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": true, "status": "running"}}
+[qtest] clock_step 50ms to 10050ms
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_1", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"data": {"action": "report", "bytes": 4096, "failed": false, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DONE", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": true, "status": "running"}}
+{"execute": "device_del", "arguments": {"id": "vblk-0"}}
+{"return": {}}
+{"execute": "system_reset", "arguments": {}}
+{"return": {}}
+{"data": {"device": "vblk-0", "path": "/machine/peripheral/vblk-0"}, "event": "DEVICE_DELETED", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+
+=== Running tests with error=True two_devices=False report=5.0s (no stop) ===
+
+{"execute": "device_add", "arguments": {"delay-report-ns": 5000000000, "drive": "test-node-0", "driver": "virtio-blk", "id": "vblk-0"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 0k 4k", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_1", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 4k 4k", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_1", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+[qtest] clock_step 4950ms to 4950ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 50ms to 5000ms
+{"data": {"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DELAY", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"data": {"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DELAY", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, {"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, {"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+[qtest] clock_step 50ms to 5050ms
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"data": {"action": "report", "bytes": 4096, "failed": false, "latency-ns": 5050000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DONE", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+[qtest] clock_step 4950ms to 10000ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+(No STOP event)
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": true, "status": "running"}}
+[qtest] clock_step 50ms to 10050ms
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_1", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"data": {"action": "report", "bytes": 4096, "failed": true, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DONE", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": true, "status": "running"}}
+{"execute": "device_del", "arguments": {"id": "vblk-0"}}
+{"return": {}}
+{"execute": "system_reset", "arguments": {}}
+{"return": {}}
+{"data": {"device": "vblk-0", "path": "/machine/peripheral/vblk-0"}, "event": "DEVICE_DELETED", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+
+=== Running tests with error=False two_devices=False report=5.0s stop=10.0s ===
+
+{"execute": "device_add", "arguments": {"delay-report-ns": 5000000000, "delay-stop-ns": 10000000000, "drive": "test-node-0", "driver": "virtio-blk", "id": "vblk-0"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 0k 4k", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_1", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 4k 4k", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_1", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+[qtest] clock_step 4950ms to 4950ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 50ms to 5000ms
+{"data": {"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DELAY", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"data": {"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DELAY", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, {"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, {"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+[qtest] clock_step 50ms to 5050ms
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"data": {"action": "report", "bytes": 4096, "failed": false, "latency-ns": 5050000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DONE", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+[qtest] clock_step 4950ms to 10000ms
+{"data": {"action": "stop", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DELAY", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"event": "STOP", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": false, "status": "io-hang"}}
+[qtest] clock_step 50ms to 10050ms
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_1", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"data": {"action": "stop", "bytes": 4096, "failed": false, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DONE", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "cont", "arguments": {}}
+{"return": {}}
+{"event": "RESUME", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": true, "status": "running"}}
+{"execute": "device_del", "arguments": {"id": "vblk-0"}}
+{"return": {}}
+{"execute": "system_reset", "arguments": {}}
+{"return": {}}
+{"data": {"device": "vblk-0", "path": "/machine/peripheral/vblk-0"}, "event": "DEVICE_DELETED", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+
+=== Running tests with error=True two_devices=False report=5.0s stop=10.0s ===
+
+{"execute": "device_add", "arguments": {"delay-report-ns": 5000000000, "delay-stop-ns": 10000000000, "drive": "test-node-0", "driver": "virtio-blk", "id": "vblk-0"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 0k 4k", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_1", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 4k 4k", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_1", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+[qtest] clock_step 4950ms to 4950ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 50ms to 5000ms
+{"data": {"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DELAY", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"data": {"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DELAY", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, {"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, {"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+[qtest] clock_step 50ms to 5050ms
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"data": {"action": "report", "bytes": 4096, "failed": false, "latency-ns": 5050000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DONE", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+[qtest] clock_step 4950ms to 10000ms
+{"data": {"action": "stop", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DELAY", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"event": "STOP", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": false, "status": "io-hang"}}
+[qtest] clock_step 50ms to 10050ms
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_1", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"data": {"action": "stop", "bytes": 4096, "failed": true, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DONE", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "cont", "arguments": {}}
+{"return": {}}
+{"event": "RESUME", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": true, "status": "running"}}
+{"execute": "device_del", "arguments": {"id": "vblk-0"}}
+{"return": {}}
+{"execute": "system_reset", "arguments": {}}
+{"return": {}}
+{"data": {"device": "vblk-0", "path": "/machine/peripheral/vblk-0"}, "event": "DEVICE_DELETED", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+
+=== Running tests with error=False two_devices=True (no report) (no stop) ===
+
+{"execute": "device_add", "arguments": {"drive": "test-node-0", "driver": "virtio-blk", "id": "vblk-0"}}
+{"return": {}}
+{"execute": "device_add", "arguments": {"drive": "test-node-1", "driver": "virtio-blk", "id": "vblk-1"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 0k 4k", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_1", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 4k 4k", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_1", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+[qtest] clock_step 4950ms to 4950ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 50ms to 5000ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 50ms to 5050ms
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+(No BLOCK_IO_DONE event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 4950ms to 10000ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": []}
+(No STOP event)
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": true, "status": "running"}}
+[qtest] clock_step 50ms to 10050ms
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": []}
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_1", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+(No BLOCK_IO_DONE event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": []}
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": true, "status": "running"}}
+{"execute": "device_del", "arguments": {"id": "vblk-0"}}
+{"return": {}}
+{"execute": "device_del", "arguments": {"id": "vblk-1"}}
+{"return": {}}
+{"execute": "system_reset", "arguments": {}}
+{"return": {}}
+{"data": {"device": "vblk-0", "path": "/machine/peripheral/vblk-0"}, "event": "DEVICE_DELETED", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"data": {"device": "vblk-1", "path": "/machine/peripheral/vblk-1"}, "event": "DEVICE_DELETED", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+
+=== Running tests with error=True two_devices=True (no report) (no stop) ===
+
+{"execute": "device_add", "arguments": {"drive": "test-node-0", "driver": "virtio-blk", "id": "vblk-0"}}
+{"return": {}}
+{"execute": "device_add", "arguments": {"drive": "test-node-1", "driver": "virtio-blk", "id": "vblk-1"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 0k 4k", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_1", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 4k 4k", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_1", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+[qtest] clock_step 4950ms to 4950ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 50ms to 5000ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 50ms to 5050ms
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+(No BLOCK_IO_DONE event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 4950ms to 10000ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": []}
+(No STOP event)
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": true, "status": "running"}}
+[qtest] clock_step 50ms to 10050ms
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": []}
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_1", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+(No BLOCK_IO_DONE event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": []}
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": true, "status": "running"}}
+{"execute": "device_del", "arguments": {"id": "vblk-0"}}
+{"return": {}}
+{"execute": "device_del", "arguments": {"id": "vblk-1"}}
+{"return": {}}
+{"execute": "system_reset", "arguments": {}}
+{"return": {}}
+{"data": {"device": "vblk-0", "path": "/machine/peripheral/vblk-0"}, "event": "DEVICE_DELETED", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"data": {"device": "vblk-1", "path": "/machine/peripheral/vblk-1"}, "event": "DEVICE_DELETED", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+
+=== Running tests with error=False two_devices=True (no report) stop=10.0s ===
+
+{"execute": "device_add", "arguments": {"delay-stop-ns": 10000000000, "drive": "test-node-0", "driver": "virtio-blk", "id": "vblk-0"}}
+{"return": {}}
+{"execute": "device_add", "arguments": {"delay-stop-ns": 10000000000, "drive": "test-node-1", "driver": "virtio-blk", "id": "vblk-1"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 0k 4k", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_1", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 4k 4k", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_1", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+[qtest] clock_step 4950ms to 4950ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 50ms to 5000ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 50ms to 5050ms
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+(No BLOCK_IO_DONE event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 4950ms to 10000ms
+{"data": {"action": "stop", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}, "event": "BLOCK_IO_DELAY", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"event": "STOP", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": false, "status": "io-hang"}}
+[qtest] clock_step 50ms to 10050ms
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_1", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+{"data": {"action": "stop", "bytes": 4096, "failed": false, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}, "event": "BLOCK_IO_DONE", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": []}
+{"execute": "cont", "arguments": {}}
+{"return": {}}
+{"event": "RESUME", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": true, "status": "running"}}
+{"execute": "device_del", "arguments": {"id": "vblk-0"}}
+{"return": {}}
+{"execute": "device_del", "arguments": {"id": "vblk-1"}}
+{"return": {}}
+{"execute": "system_reset", "arguments": {}}
+{"return": {}}
+{"data": {"device": "vblk-0", "path": "/machine/peripheral/vblk-0"}, "event": "DEVICE_DELETED", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"data": {"device": "vblk-1", "path": "/machine/peripheral/vblk-1"}, "event": "DEVICE_DELETED", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+
+=== Running tests with error=True two_devices=True (no report) stop=10.0s ===
+
+{"execute": "device_add", "arguments": {"delay-stop-ns": 10000000000, "drive": "test-node-0", "driver": "virtio-blk", "id": "vblk-0"}}
+{"return": {}}
+{"execute": "device_add", "arguments": {"delay-stop-ns": 10000000000, "drive": "test-node-1", "driver": "virtio-blk", "id": "vblk-1"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 0k 4k", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_1", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 4k 4k", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_1", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+[qtest] clock_step 4950ms to 4950ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 50ms to 5000ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 50ms to 5050ms
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+(No BLOCK_IO_DONE event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 4950ms to 10000ms
+{"data": {"action": "stop", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}, "event": "BLOCK_IO_DELAY", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"event": "STOP", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": false, "status": "io-hang"}}
+[qtest] clock_step 50ms to 10050ms
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_1", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+{"data": {"action": "stop", "bytes": 4096, "failed": true, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}, "event": "BLOCK_IO_DONE", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": []}
+{"execute": "cont", "arguments": {}}
+{"return": {}}
+{"event": "RESUME", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": true, "status": "running"}}
+{"execute": "device_del", "arguments": {"id": "vblk-0"}}
+{"return": {}}
+{"execute": "device_del", "arguments": {"id": "vblk-1"}}
+{"return": {}}
+{"execute": "system_reset", "arguments": {}}
+{"return": {}}
+{"data": {"device": "vblk-0", "path": "/machine/peripheral/vblk-0"}, "event": "DEVICE_DELETED", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"data": {"device": "vblk-1", "path": "/machine/peripheral/vblk-1"}, "event": "DEVICE_DELETED", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+
+=== Running tests with error=False two_devices=True report=5.0s (no stop) ===
+
+{"execute": "device_add", "arguments": {"delay-report-ns": 5000000000, "drive": "test-node-0", "driver": "virtio-blk", "id": "vblk-0"}}
+{"return": {}}
+{"execute": "device_add", "arguments": {"delay-report-ns": 5000000000, "drive": "test-node-1", "driver": "virtio-blk", "id": "vblk-1"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 0k 4k", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_1", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 4k 4k", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_1", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+[qtest] clock_step 4950ms to 4950ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 50ms to 5000ms
+{"data": {"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DELAY", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"data": {"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}, "event": "BLOCK_IO_DELAY", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, {"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+[qtest] clock_step 50ms to 5050ms
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"data": {"action": "report", "bytes": 4096, "failed": false, "latency-ns": 5050000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DONE", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+[qtest] clock_step 4950ms to 10000ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+(No STOP event)
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": true, "status": "running"}}
+[qtest] clock_step 50ms to 10050ms
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_1", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+{"data": {"action": "report", "bytes": 4096, "failed": false, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}, "event": "BLOCK_IO_DONE", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": []}
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": true, "status": "running"}}
+{"execute": "device_del", "arguments": {"id": "vblk-0"}}
+{"return": {}}
+{"execute": "device_del", "arguments": {"id": "vblk-1"}}
+{"return": {}}
+{"execute": "system_reset", "arguments": {}}
+{"return": {}}
+{"data": {"device": "vblk-0", "path": "/machine/peripheral/vblk-0"}, "event": "DEVICE_DELETED", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"data": {"device": "vblk-1", "path": "/machine/peripheral/vblk-1"}, "event": "DEVICE_DELETED", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+
+=== Running tests with error=True two_devices=True report=5.0s (no stop) ===
+
+{"execute": "device_add", "arguments": {"delay-report-ns": 5000000000, "drive": "test-node-0", "driver": "virtio-blk", "id": "vblk-0"}}
+{"return": {}}
+{"execute": "device_add", "arguments": {"delay-report-ns": 5000000000, "drive": "test-node-1", "driver": "virtio-blk", "id": "vblk-1"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 0k 4k", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_1", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 4k 4k", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_1", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+[qtest] clock_step 4950ms to 4950ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 50ms to 5000ms
+{"data": {"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DELAY", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"data": {"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}, "event": "BLOCK_IO_DELAY", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, {"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+[qtest] clock_step 50ms to 5050ms
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"data": {"action": "report", "bytes": 4096, "failed": false, "latency-ns": 5050000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DONE", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+[qtest] clock_step 4950ms to 10000ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+(No STOP event)
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": true, "status": "running"}}
+[qtest] clock_step 50ms to 10050ms
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_1", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+{"data": {"action": "report", "bytes": 4096, "failed": true, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}, "event": "BLOCK_IO_DONE", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": []}
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": true, "status": "running"}}
+{"execute": "device_del", "arguments": {"id": "vblk-0"}}
+{"return": {}}
+{"execute": "device_del", "arguments": {"id": "vblk-1"}}
+{"return": {}}
+{"execute": "system_reset", "arguments": {}}
+{"return": {}}
+{"data": {"device": "vblk-0", "path": "/machine/peripheral/vblk-0"}, "event": "DEVICE_DELETED", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"data": {"device": "vblk-1", "path": "/machine/peripheral/vblk-1"}, "event": "DEVICE_DELETED", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+
+=== Running tests with error=False two_devices=True report=5.0s stop=10.0s ===
+
+{"execute": "device_add", "arguments": {"delay-report-ns": 5000000000, "delay-stop-ns": 10000000000, "drive": "test-node-0", "driver": "virtio-blk", "id": "vblk-0"}}
+{"return": {}}
+{"execute": "device_add", "arguments": {"delay-report-ns": 5000000000, "delay-stop-ns": 10000000000, "drive": "test-node-1", "driver": "virtio-blk", "id": "vblk-1"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 0k 4k", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_1", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 4k 4k", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_1", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+[qtest] clock_step 4950ms to 4950ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 50ms to 5000ms
+{"data": {"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DELAY", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"data": {"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}, "event": "BLOCK_IO_DELAY", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, {"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+[qtest] clock_step 50ms to 5050ms
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"data": {"action": "report", "bytes": 4096, "failed": false, "latency-ns": 5050000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DONE", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+[qtest] clock_step 4950ms to 10000ms
+{"data": {"action": "stop", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}, "event": "BLOCK_IO_DELAY", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"event": "STOP", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": false, "status": "io-hang"}}
+[qtest] clock_step 50ms to 10050ms
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_1", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+{"data": {"action": "stop", "bytes": 4096, "failed": false, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}, "event": "BLOCK_IO_DONE", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": []}
+{"execute": "cont", "arguments": {}}
+{"return": {}}
+{"event": "RESUME", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": true, "status": "running"}}
+{"execute": "device_del", "arguments": {"id": "vblk-0"}}
+{"return": {}}
+{"execute": "device_del", "arguments": {"id": "vblk-1"}}
+{"return": {}}
+{"execute": "system_reset", "arguments": {}}
+{"return": {}}
+{"data": {"device": "vblk-0", "path": "/machine/peripheral/vblk-0"}, "event": "DEVICE_DELETED", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"data": {"device": "vblk-1", "path": "/machine/peripheral/vblk-1"}, "event": "DEVICE_DELETED", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+
+=== Running tests with error=True two_devices=True report=5.0s stop=10.0s ===
+
+{"execute": "device_add", "arguments": {"delay-report-ns": 5000000000, "delay-stop-ns": 10000000000, "drive": "test-node-0", "driver": "virtio-blk", "id": "vblk-0"}}
+{"return": {}}
+{"execute": "device_add", "arguments": {"delay-report-ns": 5000000000, "delay-stop-ns": 10000000000, "drive": "test-node-1", "driver": "virtio-blk", "id": "vblk-1"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 0k 4k", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "break read_aio read_1", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "aio_read 4k 4k", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+{"execute": "x-qemu-io", "arguments": {"command": "wait_break read_1", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+[qtest] clock_step 4950ms to 4950ms
+(No BLOCK_IO_DELAY event)
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": []}
+[qtest] clock_step 50ms to 5000ms
+{"data": {"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DELAY", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"data": {"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}, "event": "BLOCK_IO_DELAY", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, {"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+[qtest] clock_step 50ms to 5050ms
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_0", "qdev": "vblk-0/virtio-backend"}}
+{"return": {}}
+{"data": {"action": "report", "bytes": 4096, "failed": false, "latency-ns": 5050000000, "offset": 0, "operation": "read", "qom-path": "/machine/peripheral/vblk-0/virtio-backend"}, "event": "BLOCK_IO_DONE", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": [{"action": "report", "bytes": 4096, "latency-ns": 5050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+[qtest] clock_step 4950ms to 10000ms
+{"data": {"action": "stop", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}, "event": "BLOCK_IO_DELAY", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10000000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"event": "STOP", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": false, "status": "io-hang"}}
+[qtest] clock_step 50ms to 10050ms
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": [{"action": "stop", "bytes": 4096, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}]}
+{"execute": "x-qemu-io", "arguments": {"command": "resume read_1", "qdev": "vblk-1/virtio-backend"}}
+{"return": {}}
+{"data": {"action": "stop", "bytes": 4096, "failed": true, "latency-ns": 10050000000, "offset": 4096, "operation": "read", "qom-path": "/machine/peripheral/vblk-1/virtio-backend"}, "event": "BLOCK_IO_DONE", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-delayed-block-requests", "arguments": {}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-0/virtio-backend"}}
+{"return": []}
+{"execute": "query-delayed-block-requests", "arguments": {"id": "vblk-1/virtio-backend"}}
+{"return": []}
+{"execute": "cont", "arguments": {}}
+{"return": {}}
+{"event": "RESUME", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"execute": "query-status", "arguments": {}}
+{"return": {"running": true, "status": "running"}}
+{"execute": "device_del", "arguments": {"id": "vblk-0"}}
+{"return": {}}
+{"execute": "device_del", "arguments": {"id": "vblk-1"}}
+{"return": {}}
+{"execute": "system_reset", "arguments": {}}
+{"return": {}}
+{"data": {"device": "vblk-0", "path": "/machine/peripheral/vblk-0"}, "event": "DEVICE_DELETED", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+{"data": {"device": "vblk-1", "path": "/machine/peripheral/vblk-1"}, "event": "DEVICE_DELETED", "timestamp": {"microseconds": "USECS", "seconds": "SECS"}}
+
+=== Verifying rejection of report=5.0s vs. stop=5.0s via cli=False===
+
+{"execute": "device_add", "arguments": {"delay-report-ns": 5000000000, "delay-stop-ns": 5000000000, "drive": "test-node", "driver": "virtio-blk", "id": "vblk"}}
+{"error": {"class": "GenericError", "desc": "I/O request delay report threshold must be strictly less than the stop threshold"}}
+
+=== Verifying rejection of report=5.0s vs. stop=5.0s via cli=True===
+
+Adding -drive with delay-report-ns=5000000000,delay-stop-ns=5000000000
+VMLaunchFailure exception: I/O request delay report threshold must be strictly less than the stop threshold
+
+=== Verifying rejection of report=10.0s vs. stop=5.0s via cli=False===
+
+{"execute": "device_add", "arguments": {"delay-report-ns": 10000000000, "delay-stop-ns": 5000000000, "drive": "test-node", "driver": "virtio-blk", "id": "vblk"}}
+{"error": {"class": "GenericError", "desc": "I/O request delay report threshold must be strictly less than the stop threshold"}}
+
+=== Verifying rejection of report=10.0s vs. stop=5.0s via cli=True===
+
+Adding -drive with delay-report-ns=10000000000,delay-stop-ns=5000000000
+VMLaunchFailure exception: I/O request delay report threshold must be strictly less than the stop threshold

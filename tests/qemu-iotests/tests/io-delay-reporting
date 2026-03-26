@@ -1,0 +1,346 @@
+#!/usr/bin/env python3
+# group: rw
+#
+# Test the I/O delay QMP event.
+#
+# Copyright (C) 2026 Red Hat, Inc.
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# Creator/Owner: Hanna Czenczek <hreitz@redhat.com>
+
+import asyncio
+from qemu.machine.machine import VMLaunchFailure
+import iotests
+from iotests import change_log_level, filter_qmp_event, log
+
+DELAY_REPORT_MS = 5000 # ms
+DELAY_STOP_MS = 10000 # ms
+EPSILON_MS = 50 # ms -- small delta that can safely be added/subtracted
+NS_PER_MS = 1000 * 1000
+NS_PER_S = NS_PER_MS * 1000
+DELAY_REPORT_NS = DELAY_REPORT_MS * NS_PER_MS
+DELAY_STOP_NS = DELAY_STOP_MS * NS_PER_MS
+
+qtest_clock = 0 # ms
+
+iotests.script_initialize()
+
+def vm_qemu_io(vm, virtio_blk_id, cmd):
+    vm.qmp_log('x-qemu-io',
+               qdev=f'{virtio_blk_id}/virtio-backend', command=cmd)
+
+def advance_clock_to(vm, clock_ms):
+    """
+    Retain the current absolute clock time so we can step *to* a specific time
+    via `clock_step`.
+    """
+
+    # pylint does not like global much, but this is a test script, and not
+    # using global would just make this more complicated.
+    global qtest_clock # pylint: disable=global-statement
+    msecs = clock_ms - qtest_clock
+    log(f'[qtest] clock_step {msecs}ms to {clock_ms}ms')
+    vm.qtest(f'clock_step {msecs * NS_PER_MS}')
+    qtest_clock += msecs
+
+def reset_clock():
+    """
+    Reset the internal qtest clock to 0; use before launching a new VM.
+    """
+
+    global qtest_clock # pylint: disable=global-statement
+    qtest_clock = 0
+
+def await_event(vm, match):
+    evt = vm.event_wait(match, timeout=30.0)
+    assert evt is not None
+    return evt
+
+def assert_no_event(vm, event_name):
+    try:
+        evt = vm.event_wait(event_name, timeout=0.1)
+        assert evt is None, f'Unexpected {event_name} event: {evt}'
+    except asyncio.TimeoutError:
+        pass
+    log(f'(No {event_name} event)')
+
+def check_delay_list(vm, virtio_blk_ids, reference):
+    full_list = vm.qmp_log('query-delayed-block-requests')['return']
+    assert full_list == reference
+
+    device_list = []
+    for dev in virtio_blk_ids:
+        device_list += vm.qmp_log('query-delayed-block-requests',
+                                  id=f'{dev}/virtio-backend')['return']
+    assert device_list == reference
+
+def update_delay_list(reference, events):
+    """
+    Update the given reference list for the current VM time, and the given
+    BLOCK_IO_DELAY/BLOCK_IO_DONE events.
+    """
+    for request in reference:
+        # Yes, this assumes that requests are started at time 0.
+        request['latency-ns'] = qtest_clock * NS_PER_MS
+    for event in events:
+        d = event['data']
+        # Regardless of whether this is BLOCK_IO_DELAY or BLOCK_IO_DONE, if the
+        # request is already in the list, delete it. In the latter case, that's
+        # just correct; in the former, we can update it then.
+        reference[:] = [r for r in reference
+                        if r['offset'] != d['offset'] or
+                           r['operation'] != d['operation']]
+        if event['event'] == 'BLOCK_IO_DELAY':
+            reference.append(event['data'])
+
+def test_delayed_requests(error, two_devices, test_report, test_stop):
+    """
+    If @error is False, run both requests normally.
+    If it is True, inject an error into the second one.
+    If @two_devices is True, run both requests on two separate devices.
+    Otherwise, run them on a single device.
+    @test_report controls whether to set a delay-report-ns threshold.
+    @test_stop controls whether to set a delay-stop-ns threshold.
+    """
+
+    if test_report:
+        report_str = f'report={DELAY_REPORT_NS / NS_PER_S}s'
+    else:
+        report_str = '(no report)'
+
+    if test_stop:
+        stop_str = f'stop={DELAY_STOP_NS / NS_PER_S}s'
+    else:
+        stop_str = '(no stop)'
+
+    log('')
+    log(f'=== Running tests with error={error} two_devices={two_devices} '
+        f'{report_str} {stop_str} ===')
+    log('')
+
+    reset_clock()
+    with iotests.VM() as vm:
+        if two_devices:
+            device_count = 2
+        else:
+            device_count = 1
+
+        for dev in range(device_count):
+            # We have to use blkdebug with break/resume to simulate latency;
+            # we cannot use null-co.latency-ns, as that always uses realtime,
+            # so is not really usable in a test
+            opts = {
+                'driver': 'raw', # Necessary to get the read_aio event working
+                'node-name': f'test-node-{dev}',
+                'file': {
+                    'driver': 'blkdebug',
+                    'image': {
+                        'driver': 'null-co',
+                    },
+                },
+            }
+            if error:
+                opts['file']['inject-error'] = [{
+                    'event': 'read_aio',
+                    'iotype': 'read',
+                    'sector': str(4096 // 512),
+                    'once': 'on',
+                }]
+            vm.add_blockdev(vm.qmp_to_opts(opts))
+
+        vm.launch()
+
+        for dev in range(device_count):
+            device_args = {
+                'driver': 'virtio-blk',
+                'id': f'vblk-{dev}',
+                'drive': f'test-node-{dev}',
+            }
+            if test_report:
+                device_args['delay-report-ns'] = DELAY_REPORT_NS
+            if test_stop:
+                device_args['delay-stop-ns'] = DELAY_STOP_NS
+
+            vm.qmp_log('device_add', **device_args)
+
+        if two_devices:
+            dev_0 = 'vblk-0'
+            dev_1 = 'vblk-1'
+            all_devs = ['vblk-0', 'vblk-1']
+        else:
+            dev_0 = 'vblk-0'
+            dev_1 = 'vblk-0'
+            all_devs = ['vblk-0']
+
+        try:
+            vm_qemu_io(vm, dev_0, 'break read_aio read_0')
+            vm_qemu_io(vm, dev_0, 'aio_read 0k 4k')
+            vm_qemu_io(vm, dev_0, 'wait_break read_0')
+
+            vm_qemu_io(vm, dev_1, 'break read_aio read_1')
+            vm_qemu_io(vm, dev_1, 'aio_read 4k 4k')
+            vm_qemu_io(vm, dev_1, 'wait_break read_1')
+
+            reference_delay_list = []
+
+            advance_clock_to(vm, DELAY_REPORT_MS - EPSILON_MS)
+
+            # Assert there is no event before the step
+            assert_no_event(vm, 'BLOCK_IO_DELAY')
+
+            update_delay_list(reference_delay_list, [])
+            check_delay_list(vm, all_devs, reference_delay_list)
+
+            advance_clock_to(vm, DELAY_REPORT_MS)
+
+            if test_report:
+                # But now there should be, right on time
+                events = [await_event(vm, 'BLOCK_IO_DELAY'),
+                          await_event(vm, 'BLOCK_IO_DELAY')]
+
+                events.sort(key=lambda event: event['data']['offset'])
+                for event in events:
+                    log(event, filters=[filter_qmp_event])
+
+                update_delay_list(reference_delay_list, events)
+            else:
+                assert_no_event(vm, 'BLOCK_IO_DELAY')
+                update_delay_list(reference_delay_list, [])
+
+            check_delay_list(vm, all_devs, reference_delay_list)
+
+            # Have the read_0 request finish -- advance clock to test the
+            # correct duration
+            advance_clock_to(vm, DELAY_REPORT_MS + EPSILON_MS)
+            vm_qemu_io(vm, dev_0, 'resume read_0')
+            if test_report:
+                event = await_event(vm, 'BLOCK_IO_DONE')
+                log(event, filters=[filter_qmp_event])
+                update_delay_list(reference_delay_list, [event])
+            else:
+                assert_no_event(vm, 'BLOCK_IO_DONE')
+                update_delay_list(reference_delay_list, [])
+
+            check_delay_list(vm, all_devs, reference_delay_list)
+
+            # Let read_1 hang for longer to trigger a STOP
+            advance_clock_to(vm, DELAY_STOP_MS)
+
+            if test_stop:
+                # Read the pre-STOP notification
+                event = await_event(vm, 'BLOCK_IO_DELAY')
+                log(event, filters=[filter_qmp_event])
+                update_delay_list(reference_delay_list, [event])
+            else:
+                assert_no_event(vm, 'BLOCK_IO_DELAY')
+                update_delay_list(reference_delay_list, [])
+
+            check_delay_list(vm, all_devs, reference_delay_list)
+
+            if test_stop:
+                # Then the actual STOP
+                event = await_event(vm, 'STOP')
+                log(event, filters=[filter_qmp_event])
+            else:
+                assert_no_event(vm, 'STOP')
+            vm.qmp_log('query-status')
+
+            # Have the read_1 request finish
+            advance_clock_to(vm, DELAY_STOP_MS + EPSILON_MS)
+
+            update_delay_list(reference_delay_list, [])
+            check_delay_list(vm, all_devs, reference_delay_list)
+
+            vm_qemu_io(vm, dev_1, 'resume read_1')
+            if test_report or test_stop:
+                event = await_event(vm, 'BLOCK_IO_DONE')
+                log(event, filters=[filter_qmp_event])
+                update_delay_list(reference_delay_list, [event])
+            else:
+                assert_no_event(vm, 'BLOCK_IO_DONE')
+                update_delay_list(reference_delay_list, [])
+
+            check_delay_list(vm, all_devs, reference_delay_list)
+
+            if test_stop:
+                vm.qmp_log('cont')
+                log(await_event(vm, 'RESUME'), filters=[filter_qmp_event])
+            vm.qmp_log('query-status')
+        except Exception:
+            # The VM will not be able to quit without these requests finished,
+            # which (without this block) would make the test hang instead of
+            # exit if something unexpected goes wrong
+            vm_qemu_io(vm, dev_0, 'resume read_0')
+            vm_qemu_io(vm, dev_1, 'resume read_1')
+            raise
+
+        # Test device unplug to verify that stopping the delay tracking timer
+        # works
+        for dev in all_devs:
+            vm.qmp_log('device_del', id=dev)
+
+        # system_reset forces the device unplug to happen
+        vm.qmp_log('system_reset')
+
+        for dev in all_devs:
+            event = vm.event_wait('DEVICE_DELETED', 20.0,
+                                  {'data': {'device': dev}})
+            assert event is not None
+            log(event, filters=[filter_qmp_event])
+
+        vm.shutdown()
+
+def check_bad_thresholds():
+    """
+    Verify that the stop threshold must be strictly greater than the report
+    threshold.
+    """
+
+    for report_ns, stop_ns in ((DELAY_REPORT_NS, DELAY_REPORT_NS),
+                               (DELAY_STOP_NS, DELAY_REPORT_NS)):
+        for cli in (False, True):
+            with iotests.VM() as vm:
+                vm.add_blockdev('driver=null-co,node-name=test-node')
+                log('')
+                log('=== Verifying rejection of '
+                    f'report={report_ns / NS_PER_S}s '
+                    f'vs. stop={stop_ns / NS_PER_S}s '
+                    f'via cli={cli}===')
+                log('')
+
+                if cli:
+                    opts = f'delay-report-ns={report_ns},' \
+                           f'delay-stop-ns={stop_ns}'
+                    log(f'Adding -drive with {opts}')
+                    vm.add_drive('null-co://', opts, 'none', 'null-co')
+
+                try:
+                    # Suppress ERROR lines regarding a failing launch
+                    with change_log_level('qemu.qmp'):
+                        vm.launch()
+                except VMLaunchFailure as launch_fail:
+                    # Expect launch failure for invalid CLI configuration
+                    output = launch_fail.output.rsplit(': ', 1)[-1].strip()
+                    log(f'VMLaunchFailure exception: {output}')
+                    continue
+
+                if not cli:
+                    vm.qmp_log('device_add',
+                               driver='virtio-blk',
+                               id='vblk',
+                               drive='test-node',
+                               delay_report_ns=report_ns,
+                               delay_stop_ns=stop_ns)
+
+def run():
+    for two_devices in (False, True):
+        for test_report in (False, True):
+            for test_stop in (False, True):
+                for error in (False, True):
+                    test_delayed_requests(error, two_devices,
+                                          test_report, test_stop)
+
+    check_bad_thresholds()
+
+run()
