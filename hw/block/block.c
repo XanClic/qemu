@@ -275,6 +275,7 @@ bool blkconf_apply_backend_options(BlockConf *conf, bool readonly,
     BlockBackend *blk = conf->blk;
     BlockdevOnError rerror, werror;
     uint64_t perm, shared_perm;
+    uint64_t delay_report_ns, delay_stop_ns;
     bool wce;
     int ret;
 
@@ -316,6 +317,20 @@ bool blkconf_apply_backend_options(BlockConf *conf, bool readonly,
 
     blk_set_enable_write_cache(blk, wce);
     blk_set_on_error(blk, rerror, werror);
+
+    delay_report_ns = conf->delay_report_ns;
+    if (!delay_report_ns) {
+        delay_report_ns = blk_get_delay_report_threshold(blk);
+    }
+
+    delay_stop_ns = conf->delay_stop_ns;
+    if (!delay_stop_ns) {
+        delay_stop_ns = blk_get_delay_stop_threshold(blk);
+    }
+
+    if (!blk_set_delay_thresholds(blk, delay_report_ns, delay_stop_ns, errp)) {
+        return false;
+    }
 
     if (!block_acct_setup(blk_get_stats(blk), conf->account_invalid,
                           conf->account_failed, conf->stats_intervals,
