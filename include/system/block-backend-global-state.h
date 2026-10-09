@@ -102,6 +102,28 @@ void blk_update_root_state(BlockBackend *blk);
 bool blk_get_detect_zeroes_from_root_state(BlockBackend *blk);
 int blk_get_open_flags_from_root_state(BlockBackend *blk);
 
+/**
+ * Set the nanosecond thresholds for per-request latency, when to consider it
+ * sufficient of a delay to:
+ * - `report_ns`: report via BLOCK_IO_DELAY QMP event,
+ * - `stop_ns`: stop the VM.
+ *
+ * On success, return true; on error, return false and set *errp.
+ */
+bool blk_set_delay_thresholds(BlockBackend *blk,
+                              uint64_t report_ns, uint64_t stop_ns,
+                              Error **errp);
+/**
+ * Get the currently set nanosecond threshold for when to report a request delay
+ * via BLOCK_IO_DELAY QMP event.
+ */
+uint64_t blk_get_delay_report_threshold(BlockBackend *blk);
+/**
+ * Get the currently set nanosecond threshold for when a request delay leads to
+ * stopping the VM.
+ */
+uint64_t blk_get_delay_stop_threshold(BlockBackend *blk);
+
 int blk_save_vmstate(BlockBackend *blk, const uint8_t *buf,
                      int64_t pos, int size);
 int blk_load_vmstate(BlockBackend *blk, uint8_t *buf, int64_t pos, int size);
