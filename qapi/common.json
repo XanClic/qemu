@@ -9,11 +9,13 @@
 
 ##
 # @IoOperationType:
-#     An enumeration of the I/O operation types
+#     These are the properties "rerror" and "werror" that certain
+#     block device models have.  For reference, the corresponding
+#     error policy values are set in `BlockdevOnError`.
 #
-# @read: read operation
+# @read: read operation, corresponding to property "rerror"
 #
-# @write: write operation
+# @write: write operation, corresponding to property "werror"
 #
 # Since: 2.1
 ##
