@@ -110,4 +110,11 @@ void blk_track_delay_end(BlockBackend *blk,
                          BlockDelayTrackerRequest *request,
                          int ret);
 
+/**
+ * Return the list of ongoing delayed requests on @blk, that is, ongoing
+ * requests for which a BLOCK_IO_DELAY event has been set, and which have not
+ * finished yet.
+ */
+DelayedBlockRequestList *blk_query_delayed_block_requests(BlockBackend *blk);
+
 #endif

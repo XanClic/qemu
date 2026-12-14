@@ -32,6 +32,7 @@
 
 #include "qemu/osdep.h"
 
+#include "block/block-backend-delay.h"
 #include "block/block_int.h"
 #include "qapi/error.h"
 #include "qapi/qapi-commands-block.h"
@@ -570,5 +571,33 @@ void qmp_block_latency_histogram_set(
             error_setg(errp, "Device '%s' set flush boundaries fail", id);
             return;
         }
+    }
+}
+
+DelayedBlockRequestList *qmp_query_delayed_block_requests(const char *id, Error **errp)
+{
+    BlockBackend *blk;
+
+    if (id) {
+        blk = blk_by_qdev_id(id, errp);
+        if (!blk) {
+            return NULL;
+        }
+
+        return blk_query_delayed_block_requests(blk);
+    } else {
+        DelayedBlockRequestList *list = NULL, **tail = &list;
+
+        GRAPH_RDLOCK_GUARD_MAINLOOP();
+
+        for (blk = blk_all_next(NULL); blk; blk = blk_all_next(blk)) {
+            *tail = blk_query_delayed_block_requests(blk);
+            /* Go to the end of the list */
+            while (*tail) {
+                tail = &(*tail)->next;
+            }
+        }
+
+        return list;
     }
 }

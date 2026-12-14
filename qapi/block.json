@@ -748,3 +748,22 @@
   'base': 'DelayedBlockRequest',
   'data': {
       'failed': 'bool' } }
+
+##
+# @query-delayed-block-requests:
+#     List all currently ongoing block requests that have reported a
+#     delay exceeding the ``delay-report-ns`` or ``delay-stop-ns``
+#     thresholds.
+#
+# @id: If specified, limit the query to a single guest device, given
+#     by its name or QOM path
+#
+# Returns: a list of all block requests currently active that have
+#     reported a delay exceeding the ``delay-report-ns`` or
+#     ``delay-stop-ns`` thresholds.
+#
+# Since: 12.0
+##
+{ 'command': 'query-delayed-block-requests',
+  'data': { '*id': 'str' },
+  'returns': ['DelayedBlockRequest'] }

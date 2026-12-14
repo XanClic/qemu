@@ -326,3 +326,35 @@ static void delay_track_timer(void *opaque)
         timer_mod_ns(bdt->timer, timer_time);
     }
 }
+
+DelayedBlockRequestList *blk_query_delayed_block_requests(BlockBackend *blk)
+{
+    BlockDelayTracker *bdt = blk_delay_tracker(blk);
+    DelayedBlockRequestList *list = NULL, **tail = &list;
+    BlockDelayTrackerRequest *request;
+    uint64_t now = qemu_clock_get_ns(bdt->clock_type);
+
+    /*
+     * Note that we could have a list of delayed requests specifically, but that
+     * would complicate everything for a little speed gain when querying through
+     * QMP (not a hot path).
+     * The number of requests is effectively limited by the queue depth, so not
+     * gargantuan either.
+     */
+    WITH_QEMU_LOCK_GUARD(&bdt->lock) {
+        QTAILQ_FOREACH(request, &bdt->requests, list) {
+            DelayedBlockRequest *qapi_req;
+
+            if (!request->threshold_exceeded[BLOCK_DELAY_REPORT] &&
+                !request->threshold_exceeded[BLOCK_DELAY_STOP]) {
+                continue;
+            }
+
+            qapi_req = g_new(DelayedBlockRequest, 1);
+            fill_delayed_block_request(qapi_req, request, now);
+            QAPI_LIST_APPEND(tail, qapi_req);
+        }
+    }
+
+    return list;
+}
